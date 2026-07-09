@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <style>
+    body {
+      width: 240px;
+      margin: 0;
+      padding: 14px;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      font-size: 13px;
+      color: #333;
+      background: #fffdf5;
+    }
+    h1 {
+      font-size: 14px;
+      margin: 0 0 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .count {
+      color: #888;
+      font-weight: normal;
+      margin-left: auto;
+    }
+    button {
+      display: block;
+      width: 100%;
+      padding: 8px;
+      margin-bottom: 8px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font: inherit;
+    }
+    #add {
+      background: #f5e27a;
+      font-weight: 600;
+    }
+    #add:hover { background: #f0d75c; }
+    #clear {
+      background: #f3f3f3;
+      color: #c0392b;
+    }
+    #clear:hover { background: #fde8e6; }
+    #manage {
+      background: #f3f3f3;
+      color: #333;
+    }
+    #manage:hover { background: #eae6d8; }
+    .btn-row {
+      display: flex;
+      gap: 8px;
+    }
+    .btn-row button {
+      background: #f3f3f3;
+      color: #333;
+    }
+    .btn-row button:hover { background: #eae6d8; }
+    button:disabled {
+      opacity: .45;
+      cursor: default;
+    }
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 0 10px;
+    }
+    .switch {
+      position: relative;
+      width: 38px;
+      height: 21px;
+      flex: none;
+    }
+    .switch input { display: none; }
+    .slider {
+      position: absolute;
+      inset: 0;
+      background: #ccc;
+      border-radius: 21px;
+      cursor: pointer;
+      transition: background .15s;
+    }
+    .slider::before {
+      content: "";
+      position: absolute;
+      width: 17px;
+      height: 17px;
+      left: 2px;
+      top: 2px;
+      background: #fff;
+      border-radius: 50%;
+      transition: transform .15s;
+    }
+    .switch input:checked + .slider { background: #e8b931; }
+    .switch input:checked + .slider::before { transform: translateX(17px); }
+    #unavailable {
+      display: none;
+      color: #999;
+      font-style: italic;
+      margin-bottom: 8px;
+    }
+  </style>
+</head>
+<body>
+  <h1>📝 Page Sticky Notes <span class="count" id="count"></span></h1>
+
+  <div class="toggle-row">
+    <span>Show notes everywhere</span>
+    <label class="switch">
+      <input type="checkbox" id="toggle" checked>
+      <span class="slider"></span>
+    </label>
+  </div>
+
+  <div id="unavailable">Notes unavailable on this page.</div>
+  <button id="add">＋ Add note to this page</button>
+  <div class="btn-row">
+    <button id="minimizeAll">Minimize all</button>
+    <button id="expandAll">Expand all</button>
+  </div>
+  <button id="manage">Manage all notes…</button>
+  <button id="clear">Delete all notes on this page</button>
+
+  <script src="popup.js"></script>
+</body>
+</html>

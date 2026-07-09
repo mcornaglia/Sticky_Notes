@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Page Sticky Notes — All notes</title>
+  <style>
+    * { box-sizing: border-box; }
+    :root { color-scheme: dark; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      font-size: 14px;
+      color: #d6d6d6;
+      background: #1b1c20;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      background: #232428;
+      border-bottom: 1px solid #37383f;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    header h1 { font-size: 16px; margin: 0; color: #eee; }
+    #search {
+      flex: 1;
+      min-width: 220px;
+      max-width: 420px;
+      padding: 7px 10px;
+      border: 1px solid #44454d;
+      border-radius: 6px;
+      font: inherit;
+      background: #2b2c32;
+      color: #ddd;
+    }
+    .toolbar-label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      user-select: none;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    #stats { color: #8a8b93; white-space: nowrap; }
+    #deleteSelected {
+      padding: 7px 12px;
+      border: none;
+      border-radius: 6px;
+      background: #c0392b;
+      color: #fff;
+      font: inherit;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    #deleteSelected:disabled { background: #3a3b42; color: #77787f; cursor: default; }
+    main { padding: 16px 20px 40px; max-width: 900px; margin: 0 auto; }
+    .page-group { margin-bottom: 22px; }
+    .page-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 4px;
+      border-bottom: 2px solid #4a4635;
+    }
+    .page-head a {
+      color: #8ab4f8;
+      text-decoration: none;
+      overflow-wrap: anywhere;
+      font-weight: 600;
+    }
+    .page-head a:hover { text-decoration: underline; }
+    .page-count { color: #8a8b93; font-size: 12px; white-space: nowrap; }
+    .note-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 4px;
+      border-bottom: 1px solid #2e2f35;
+    }
+    .note-row:hover { background: #232428; }
+    .note-row input[type="checkbox"] { margin-top: 3px; }
+    .swatch {
+      width: 14px;
+      height: 14px;
+      border-radius: 3px;
+      border: 1px solid rgba(255,255,255,.15);
+      margin-top: 2px;
+      flex: none;
+    }
+    .note-main { flex: 1; min-width: 0; }
+    .note-text {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      max-height: 4.2em;
+      overflow: hidden;
+    }
+    .note-text.empty { color: #77787f; font-style: italic; }
+    .note-meta { color: #8a8b93; font-size: 12px; margin-top: 3px; }
+    .row-delete {
+      border: none;
+      background: none;
+      color: #77787f;
+      font-size: 16px;
+      cursor: pointer;
+      padding: 0 4px;
+      line-height: 1;
+    }
+    .row-delete:hover { color: #e74c3c; }
+    #empty {
+      text-align: center;
+      color: #8a8b93;
+      padding: 60px 0;
+      font-style: italic;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>📝 All sticky notes</h1>
+    <input id="search" type="search" placeholder="Filter by page URL or note text…">
+    <label class="toolbar-label"><input type="checkbox" id="selectAll"> Select all shown</label>
+    <span id="stats"></span>
+    <button id="deleteSelected" disabled>Delete selected</button>
+  </header>
+  <main>
+    <div id="list"></div>
+    <div id="empty" hidden>No notes found.</div>
+  </main>
+  <script src="notes.js"></script>
+</body>
+</html>
